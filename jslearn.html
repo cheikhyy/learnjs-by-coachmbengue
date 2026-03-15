@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS.Learn — Apprendre JavaScript</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f8ff;--white:#fff;--dark:#1a1d2e;--muted:#6b7280;
+  --pur:#7c6af7;--pur-l:#ede9fe;--pur-d:#5b4fd4;
+  --teal:#0ea5a0;--teal-l:#ccfbf1;
+  --amb:#f59e0b;--amb-l:#fef3c7;
+  --grn:#10b981;--grn-l:#d1fae5;
+  --red:#ef4444;--red-l:#fee2e2;
+  --blu:#3b82f6;--blu-l:#dbeafe;
+  --pnk:#ec4899;--pnk-l:#fce7f3;
+  --ora:#f97316;--ora-l:#ffedd5;
+  --font:'Nunito',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--dark);min-height:100vh}
+
+/* NAV */
+.nav{background:var(--white);border-bottom:2px solid var(--pur-l);padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(124,106,247,.08)}
+.logo{font-size:18px;font-weight:900;color:var(--pur)}
+.logo em{color:var(--amb);font-style:normal}
+.ntabs{display:flex;gap:6px;flex-wrap:wrap}
+.ntab{padding:7px 13px;border-radius:20px;border:2px solid transparent;font-size:12px;font-weight:800;cursor:pointer;background:var(--bg);color:var(--muted);font-family:var(--font);transition:all .15s;display:flex;align-items:center;gap:5px}
+.ntab:hover{border-color:var(--pur-l);color:var(--pur)}
+.ntab.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.nbadge{width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;background:rgba(255,255,255,.25);flex-shrink:0}
+.ntab:not(.on) .nbadge{background:var(--pur-l);color:var(--pur)}
+
+/* MAIN */
+.main{max-width:820px;margin:0 auto;padding:20px 16px;display:flex;flex-direction:column;gap:0}
+.lecon{display:none}
+.lecon.on{display:block}
+
+/* LECON CARD */
+.lcard{background:var(--white);border-radius:16px;border:2px solid var(--pur-l);overflow:hidden;margin-bottom:12px;box-shadow:0 2px 16px rgba(124,106,247,.06)}
+.lhdr{padding:16px 20px;display:flex;align-items:flex-start;gap:13px;background:linear-gradient(135deg,var(--pur-l) 0%,var(--white) 60%)}
+.lico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.ltag{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--pur);margin-bottom:3px}
+.ltitle{font-size:18px;font-weight:900;color:var(--dark)}
+.lsub{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+/* STEPS */
+.step{border-top:2px solid var(--pur-l)}
+.shdr{padding:12px 20px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .15s;user-select:none}
+.shdr:hover{background:var(--pur-l)}
+.snum{width:26px;height:26px;border-radius:50%;background:var(--pur);color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stitle{font-size:13.5px;font-weight:800;flex:1;color:var(--dark)}
+.sbadge{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:10px;flex-shrink:0}
+.be{background:var(--blu-l);color:var(--blu)}
+.bx{background:var(--pur-l);color:var(--pur)}
+.bt{background:var(--amb-l);color:var(--amb)}
+.bc{background:var(--grn-l);color:var(--grn)}
+.bq{background:var(--pnk-l);color:var(--pnk)}
+.sarr{color:var(--muted);font-size:11px;transition:transform .2s;flex-shrink:0}
+.sarr.o{transform:rotate(90deg)}
+.sbody{display:none;padding:16px 20px 18px;border-top:1px solid var(--pur-l)}
+.sbody.o{display:block}
+
+/* CONTENT */
+.etxt{font-size:13.5px;line-height:1.9;color:#374151;margin-bottom:10px}
+.etxt b{color:var(--pur);font-weight:800}
+.hl{font-family:var(--mono);font-size:12px;background:var(--pur-l);color:var(--pur-d);padding:1px 6px;border-radius:4px}
+
+.mbox{background:var(--amb-l);border-left:4px solid var(--amb);border-radius:0 8px 8px 0;padding:11px 14px;margin:10px 0;font-size:13px;line-height:1.75;color:#78350f}
+.mbox .mlbl{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:var(--amb);margin-bottom:5px}
+.mbox b{color:#92400e;font-weight:800}
+.gbox{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 8px 8px 0;padding:11px 14px;margin:10px 0;font-size:13px;color:#134e4a;line-height:1.75}
+.gbox b{font-weight:800}
+.wbox{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:11px 14px;margin:10px 0;font-size:13px;color:#7f1d1d;line-height:1.75}
+.wbox .wlbl{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:var(--red);margin-bottom:5px}
+
+/* CODE BLOCK */
+.cb{background:#1e2030;border-radius:10px;padding:14px 16px;margin:10px 0;font-family:var(--mono);font-size:12.5px;line-height:1.85;overflow-x:auto;position:relative}
+.cb .cbl{position:absolute;top:7px;right:11px;font-size:9px;font-weight:700;color:#4a5568;letter-spacing:.05em;text-transform:uppercase}
+.cl{display:block;white-space:pre}
+.kw{color:#c792ea}.fn{color:#82aaff}.str{color:#c3e88d}.nm{color:#f78c6c}.cm{color:#546e7a;font-style:italic}.op{color:#89ddff}.vr{color:#eeffff}.pr{color:#ffcb6b}
+
+/* TABLE */
+.tc{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+.tc th{background:var(--pur);color:#fff;padding:9px 12px;text-align:left;font-weight:800}
+.tc td{padding:9px 12px;border-bottom:1px solid var(--pur-l)}
+.tc tr:last-child td{border-bottom:none}
+.tc tr:nth-child(even) td{background:var(--bg)}
+.tc code{font-family:var(--mono);font-size:11.5px;background:var(--pur-l);color:var(--pur-d);padding:1px 5px;border-radius:3px}
+.tok{color:var(--grn);font-weight:700}
+.twarn{color:var(--red);font-weight:700}
+
+/* EDITOR */
+.ced{width:100%;background:#1e2030;color:#eeffff;border:2px solid #3d4466;border-radius:10px;padding:14px 16px;font-family:var(--mono);font-size:13px;line-height:1.85;resize:vertical;min-height:120px;outline:none;tab-size:2;transition:border-color .2s;font-weight:500;margin:10px 0 6px;display:block}
+.ced:focus{border-color:var(--pur)}
+.rrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.btnrun{padding:9px 20px;background:var(--pur);color:#fff;border:none;border-radius:20px;font-size:13.5px;font-weight:900;font-family:var(--font);cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s}
+.btnrun::before{content:'▶';font-size:9px}
+.btnrun:hover{background:var(--pur-d);transform:translateY(-1px)}
+.btnrst{padding:9px 15px;background:var(--white);color:var(--muted);border:2px solid #e5e7eb;border-radius:20px;font-size:12.5px;font-weight:700;font-family:var(--font);cursor:pointer;transition:all .15s}
+.btnrst:hover{border-color:var(--muted);color:var(--dark)}
+
+/* OUTPUT */
+.outbox{background:#0f1117;border-radius:10px;padding:12px 15px;min-height:44px;display:none;border:1px solid #2d3748}
+.outbox.s{display:block}
+.outlbl{font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#4a5568;margin-bottom:6px}
+.ol{font-family:var(--mono);font-size:12.5px;line-height:1.7;padding:2px 0}
+.ol.ok{color:#6ee7b7}
+.ol.er{color:#fca5a5}
+
+/* PREVIEW */
+.pframe{width:100%;height:240px;border:2px solid #e5e7eb;border-radius:10px;background:#fff;margin:8px 0 4px;display:block}
+
+/* QUIZ */
+.qq{font-size:14px;font-weight:800;color:var(--dark);margin-bottom:10px;line-height:1.5}
+.qopts{display:flex;flex-direction:column;gap:7px}
+.qopt{padding:11px 15px;background:var(--bg);border:2px solid #e5e7eb;border-radius:9px;font-size:13px;font-family:var(--font);cursor:pointer;text-align:left;font-weight:700;transition:all .15s;color:var(--dark)}
+.qopt:hover:not(:disabled){border-color:var(--pur);background:var(--pur-l);color:var(--pur)}
+.qopt.good{background:var(--grn-l)!important;border-color:var(--grn)!important;color:#065f46!important}
+.qopt.bad{background:var(--red-l)!important;border-color:var(--red)!important;color:#7f1d1d!important}
+.qfb{margin-top:10px;padding:11px 14px;border-radius:9px;font-size:13px;font-weight:700;line-height:1.55;display:none}
+.qfb.ok{background:var(--grn-l);color:#064e3b;border:1.5px solid #6ee7b7;display:block}
+.qfb.ko{background:var(--red-l);color:#7f1d1d;border:1.5px solid #fca5a5;display:block}
+
+/* PROGRESS */
+.prog-wrap{background:var(--pur-l);height:4px;position:fixed;top:0;left:0;right:0;z-index:999}
+.prog-bar{height:100%;background:var(--pur);transition:width .4s}
+</style>
+</head>
+<body>
+
+<div class="prog-wrap"><div class="prog-bar" id="prog" style="width:14%"></div></div>
+
+<div class="nav">
+  <div class="logo">JS<em>.</em>Learn</div>
+  <div class="ntabs" id="ntabs"></div>
+</div>
+
+<div class="main" id="main"></div>
+
+<script>
+// ── HELPERS CODE COLORÉ ───────────────────────────────
+const kw=t=>`<span class="kw">${t}</span>`;
+const fn=t=>`<span class="fn">${t}</span>`;
+const st=t=>`<span class="str">${t}</span>`;
+const nm=t=>`<span class="nm">${t}</span>`;
+const cm=t=>`<span class="cm">${t}</span>`;
+const op=t=>`<span class="op">${t}</span>`;
+const vr=t=>`<span class="vr">${t}</span>`;
+const pr=t=>`<span class="pr">${t}</span>`;
+const ln=c=>`<span class="cl">${c}</span>`;
+
+// ── DONNÉES DES LEÇONS ────────────────────────────────
+const LESSONS = [
+
+// ══════════════ LEÇON 1 : VARIABLES ══════════════
+{
+  id:1, ico:'📦', icobg:'#ede9fe', icoc:'#7c6af7',
+  tag:'Leçon 1', title:'Les variables', sub:'Stocker des informations dans ton programme',
+  steps:[
+    { type:'e', title:"C'est quoi une variable ?", badge:'Explication', bc:'be',
+      html:`
+<div class="etxt">En JavaScript, une <b>variable</b> c'est comme une <b>boîte étiquetée</b> dans la mémoire. Tu y ranges une valeur, et tu peux la retrouver ou la modifier quand tu veux.</div>
+<div class="mbox"><div class="mlbl">🧠 Métaphore — Les tiroirs</div>Imagine des tiroirs dans un bureau. Sur chaque tiroir, tu colles une étiquette : <b>"prénom"</b>, <b>"âge"</b>, <b>"score"</b>... Tu mets une valeur dedans, et tu l'ouvres par son nom quand tu en as besoin.</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre ici :</b><br>• Créer une variable avec <span class="hl">let</span> et <span class="hl">const</span><br>• Comprendre les 3 types : texte, nombre, vrai/faux<br>• Afficher avec <span class="hl">console.log()</span><br>• Comprendre <b>pourquoi on met des guillemets</b></div>
+<div class="etxt"><b>Pourquoi les guillemets ?</b><br>Quand tu écris du <b>texte</b> en JavaScript, tu dois l'entourer de guillemets <span class="hl">" "</span> ou <span class="hl">' '</span>.<br><br>Sans guillemets, JavaScript croit que c'est <b>le nom d'une variable</b> :<br>✅ <span class="hl">let ville = "Dakar"</span> → le texte Dakar entre guillemets<br>❌ <span class="hl">let ville = Dakar</span> → JavaScript cherche une variable nommée Dakar et plante !</div>`
+    },
+    { type:'x', title:'Le code à lire et comprendre', badge:'Exemple', bc:'bx',
+      html:`
+<div class="cb"><span class="cbl">script.js</span>
+${ln(cm('// let = boîte qu\'on peut changer'))}
+${ln(kw('let')+' '+vr('prenom')+' '+op('=')+' '+st('"Fatou"')+op(';')+'   '+cm('// texte → toujours entre guillemets'))}
+${ln(kw('let')+' '+vr('age')+' '+op('=')+' '+nm('20')+op(';')+'         '+cm('// nombre → PAS de guillemets !'))}
+${ln(kw('let')+' '+vr('estEtudiant')+' '+op('=')+' '+kw('true')+op(';')+'   '+cm('// boolean : true (vrai) ou false (faux)'))}
+${ln('')}
+${ln(cm('// const = boîte scellée, ne CHANGE JAMAIS'))}
+${ln(kw('const')+' '+vr('pays')+' '+op('=')+' '+st('"Sénégal"')+op(';'))}
+${ln('')}
+${ln(cm('// Afficher dans la console'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+vr('prenom')+op(');')+'   '+cm('// → Fatou'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+vr('age')+op(');')+'      '+cm('// → 20'))}
+${ln('')}
+${ln(cm('// typeof : voir le type d\'une valeur'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+kw('typeof')+' '+vr('prenom')+op(');')+'  '+cm('// → "string" (texte)'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+kw('typeof')+' '+vr('age')+op(');')+'     '+cm('// → "number" (nombre)'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+kw('typeof')+' '+vr('estEtudiant')+op(');')+''+cm('// → "boolean"'))}
+</div>
+<table class="tc"><tr><th>Type</th><th>Signification</th><th>Exemple</th><th>Guillemets ?</th></tr>
+<tr><td><code>string</code></td><td>Texte</td><td><code>"Fatou"</code>, <code>"Dakar"</code></td><td class="tok">✅ Oui, obligatoire</td></tr>
+<tr><td><code>number</code></td><td>Nombre</td><td><code>20</code>, <code>3.14</code>, <code>-5</code></td><td class="twarn">❌ Non, jamais</td></tr>
+<tr><td><code>boolean</code></td><td>Vrai/Faux</td><td><code>true</code>, <code>false</code></td><td class="twarn">❌ Non, jamais</td></tr>
+</table>`
+    },
+    { type:'t', title:'À toi de coder !', badge:'Exercice', bc:'bt', eid:'e1', isDOM:false,
+      consigne:`<div class="etxt"><b>Consigne :</b> Remplace les <span class="hl">...</span> par tes vraies informations. Clique sur <b>▶ Exécuter</b> et observe les résultats dans la console ci-dessous.</div>`,
+      def:`// Remplace les ... par tes vraies informations !
+
+let prenom = "...";      // ton prénom (entre guillemets)
+let age = 0;             // ton âge (nombre, sans guillemets)
+let ville = "...";       // ta ville (entre guillemets)
+const pays = "Sénégal";  // le pays ne change pas !
+
+// Affiche chaque variable
+console.log(prenom);
+console.log(age);
+console.log(ville);
+console.log(pays);
+
+// Vérifie les types
+console.log(typeof prenom);   // devrait afficher : string
+console.log(typeof age);      // devrait afficher : number`
+    },
+    { type:'c', title:'Correction', badge:'Correction', bc:'bc',
+      html:`
+<div class="cb"><span class="cbl">Console attendue (avec "Omar", 22, "Dakar")</span>
+${ln(st('"Omar"'))}
+${ln(nm('22'))}
+${ln(st('"Dakar"'))}
+${ln(st('"Sénégal"'))}
+${ln(st('"string"')+'   '+cm('← type de prenom'))}
+${ln(st('"number"')+'   '+cm('← type de age'))}
+</div>
+<div class="etxt"><b>✅ Les règles à retenir :</b><br>• Texte → <span class="hl">"..."</span> ou <span class="hl">'...'</span> obligatoire<br>• Nombre → <span class="hl">42</span> sans guillemets<br>• <span class="hl">let</span> = modifiable &nbsp;&nbsp;<span class="hl">const</span> = fixe pour toujours<br>• <span class="hl">typeof</span> révèle le type d'une valeur</div>
+<div class="wbox"><div class="wlbl">⚠️ Erreur fréquente</div><code>let age = "20";</code> → age est un <b>string</b>, pas un number !<br>Si tu mets des guillemets autour d'un chiffre, c'est du texte.</div>`
+    },
+    { type:'q', title:'Mini Quiz', badge:'Quiz', bc:'bq',
+      q:"Pourquoi écrit-on des guillemets autour d'un texte ?",
+      opts:["Par habitude, c'est juste une convention","Pour dire à JavaScript que c'est du texte et non une variable","Pour rendre le code plus lisible","Les guillemets sont optionnels"],
+      ans:1, expl:"✅ Exact ! Sans guillemets, JavaScript pense que c'est le nom d'une variable et cherche cette variable — ce qui cause une erreur. Les guillemets disent : c'est du texte brut."
+    }
+  ]
+},
+
+// ══════════════ LEÇON 2 : CONCATÉNATION ══════════════
+{
+  id:2, ico:'🔗', icobg:'#dbeafe', icoc:'#3b82f6',
+  tag:'Leçon 2', title:'La concaténation', sub:'Assembler du texte et des variables',
+  steps:[
+    { type:'e', title:"Pourquoi assembler du texte ?", badge:'Explication', bc:'be',
+      html:`
+<div class="etxt">Souvent tu veux <b>mélanger du texte fixe et des variables</b>. Par exemple afficher :<br><i style="color:var(--pur)">"Bonjour Fatou, tu as 20 ans et tu vis à Dakar !"</i><br><br>Pour ça, il existe <b>deux façons</b> en JavaScript.</div>
+<div class="mbox"><div class="mlbl">🧱 Métaphore — Les briques LEGO</div>C'est comme assembler des briques. Chaque brique est soit du <b>texte fixe</b> <span class="hl">"Bonjour "</span>, soit une <b>variable</b> <span class="hl">prenom</span>. Tu les colles ensemble pour former une phrase complète.</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre :</b><br>• Concaténation avec <span class="hl">+</span> (ancienne façon)<br>• Template literals avec <span class="hl">\`\${variable}\`</span> (façon moderne ✨)<br>• Comprendre les backticks <span class="hl">\` \`</span> (différents des guillemets !)</div>`
+    },
+    { type:'x', title:'Les deux façons expliquées', badge:'Exemple', bc:'bx',
+      html:`
+<div class="cb"><span class="cbl">script.js</span>
+${ln(kw('let')+' '+vr('prenom')+' '+op('=')+' '+st('"Fatou"')+op(';'))}
+${ln(kw('let')+' '+vr('age')+' '+op('=')+' '+nm('20')+op(';'))}
+${ln(kw('let')+' '+vr('ville')+' '+op('=')+' '+st('"Dakar"')+op(';'))}
+${ln('')}
+${ln(cm('// ─── MÉTHODE 1 : avec le signe + ─────────────────'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+st('"Bonjour "')+' '+op('+')+' '+vr('prenom')+' '+op('+')+' '+st('" !"')+op(');'))}
+${ln(cm('// → Bonjour Fatou !'))}
+${ln('')}
+${ln(cm('// Problème : avec plusieurs variables, c\'est vite illisible'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+st('"Je m\'appelle "')+op('+')+vr('prenom')+op('+"et j\'ai "')+op('+')+vr('age')+op('+"ans"')+op(');'))}
+${ln('')}
+${ln(cm('// ─── MÉTHODE 2 : template literal ────────────────'))}
+${ln(cm('// Utilise les backticks ` ` (touche sous Échap)'))}
+${ln(cm('// Et ${variable} pour insérer une variable'))}
+${ln('')}
+${ln(fn('console')+op('.')+pr('log')+op('(')+st('`Bonjour ${'+vr('prenom')+'} !`')+op(');'))}
+${ln(cm('// → Bonjour Fatou !'))}
+${ln('')}
+${ln(fn('console')+op('.')+pr('log')+op('(')+st('`Je m\'appelle ${'+vr('prenom')+'}, j\'ai ${'+vr('age')+'} ans.`')+op(');'))}
+${ln(cm('// → Je m\'appelle Fatou, j\'ai 20 ans.'))}
+${ln('')}
+${ln(fn('console')+op('.')+pr('log')+op('(')+st('`${'+vr('prenom')+'} vit à ${'+vr('ville')+'}.`')+op(');'))}
+${ln(cm('// → Fatou vit à Dakar.'))}
+</div>
+<table class="tc"><tr><th>Méthode</th><th>Syntaxe</th><th>Conseil</th></tr>
+<tr><td>Avec <code>+</code></td><td><code>"Bonjour " + prenom + " !"</code></td><td class="twarn">Ancienne façon, éviter</td></tr>
+<tr><td>Template literal</td><td><code>\`Bonjour \${prenom} !\`</code></td><td class="tok">✅ Moderne, toujours utiliser</td></tr>
+</table>
+<div class="etxt"><b>Les backticks c'est quoi ?</b><br>C'est le caractère <span class="hl">\`</span> qui ressemble à une apostrophe penchée. Il est sur la touche à gauche de la touche <kbd>1</kbd> ou sous <kbd>Échap</kbd>. <b>Ce ne sont pas des guillemets !</b></div>`
+    },
+    { type:'t', title:'À toi de coder !', badge:'Exercice', bc:'bt', eid:'e2', isDOM:false,
+      consigne:`<div class="etxt"><b>Consigne :</b> Remplace les <span class="hl">...</span> dans chaque template literal pour former les phrases demandées. Utilise les variables déjà créées !</div>`,
+      def:`let prenom = "Fatou";
+let age = 20;
+let ville = "Dakar";
+let metier = "développeuse";
+
+// Exercice 1 : Affiche "Bonjour Fatou !"
+console.log(\`Bonjour \${...} !\`);
+
+// Exercice 2 : Affiche "Fatou a 20 ans."
+console.log(\`\${...} a \${...} ans.\`);
+
+// Exercice 3 : Affiche la phrase complète :
+// "Je m'appelle Fatou, j'ai 20 ans, je vis à Dakar et je suis développeuse."
+console.log(\`Je m'appelle \${...}, j'ai \${...} ans, je vis à \${...} et je suis \${...}.\`);`
+    },
+    { type:'c', title:'Correction', badge:'Correction', bc:'bc',
+      html:`
+<div class="cb"><span class="cbl">Solution</span>
+${ln(fn('console')+op('.')+pr('log')+op('(')+st('`Bonjour ${'+vr('prenom')+'} !`')+op(');'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+st('`${'+vr('prenom')+'} a ${'+vr('age')+'} ans.`')+op(');'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+st('`Je m\'appelle ${'+vr('prenom')+'}, j\'ai ${'+vr('age')+'} ans, je vis à ${'+vr('ville')+'} et je suis ${'+vr('metier')+'}.`')+op(');'))}
+</div>
+<div class="cb"><span class="cbl">Console attendue</span>
+${ln(st('"Bonjour Fatou !"'))}
+${ln(st('"Fatou a 20 ans."'))}
+${ln(st('"Je m\'appelle Fatou, j\'ai 20 ans, je vis à Dakar et je suis développeuse."'))}
+</div>
+<div class="etxt"><b>✅ À retenir :</b><br>• Backticks <span class="hl">\` \`</span> (pas des guillemets !)<br>• <span class="hl">\${variable}</span> pour insérer une variable<br>• Tu peux mettre autant de variables que tu veux</div>`
+    },
+    { type:'q', title:'Mini Quiz', badge:'Quiz', bc:'bq',
+      q:"Comment insère-t-on une variable dans un template literal ?",
+      opts:["Entre guillemets : \"variable\"","Avec des accolades : {variable}","Avec dollar et accolades : ${variable}","Avec des crochets : [variable]"],
+      ans:2, expl:"✅ Exact ! ${variable} est la syntaxe. Le $ annonce une expression JavaScript, et les {} délimitent la variable à insérer."
+    }
+  ]
+},
+
+// ══════════════ LEÇON 3 : COMPARAISONS ══════════════
+{
+  id:3, ico:'⚖️', icobg:'#fce7f3', icoc:'#ec4899',
+  tag:'Leçon 3', title:'Comparer des valeurs', sub:'== vs === et les conditions if/else',
+  steps:[
+    { type:'e', title:"Comparer et décider", badge:'Explication', bc:'be',
+      html:`
+<div class="etxt">Un programme <b>prend des décisions</b> tout le temps : est-ce que l'âge est supérieur à 18 ? Le score est-il suffisant ? Les comparaisons renvoient toujours <b>true</b> (vrai) ou <b>false</b> (faux).</div>
+<div class="mbox"><div class="mlbl">⚖️ Métaphore — La balance</div>C'est comme une balance : tu poses deux valeurs, elle te dit si elles sont <b>égales</b>, ou laquelle est <b>plus grande</b>. La réponse est toujours <b>oui (true)</b> ou <b>non (false)</b>.</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre :</b><br>• Tous les opérateurs de comparaison<br>• La différence cruciale entre <span class="hl">==</span> et <span class="hl">===</span><br>• Les conditions <span class="hl">if / else if / else</span></div>`
+    },
+    { type:'x', title:'Tous les opérateurs + if/else', badge:'Exemple', bc:'bx',
+      html:`
+<table class="tc"><tr><th>Opérateur</th><th>Signification</th><th>Exemple</th><th>Résultat</th></tr>
+<tr><td><code>===</code></td><td>Égal (valeur ET type) ✅</td><td><code>5 === 5</code></td><td class="tok">true</td></tr>
+<tr><td><code>!==</code></td><td>Différent (valeur ou type)</td><td><code>5 !== 3</code></td><td class="tok">true</td></tr>
+<tr><td><code>&gt;</code></td><td>Supérieur à</td><td><code>10 &gt; 5</code></td><td class="tok">true</td></tr>
+<tr><td><code>&lt;</code></td><td>Inférieur à</td><td><code>3 &lt; 10</code></td><td class="tok">true</td></tr>
+<tr><td><code>&gt;=</code></td><td>Supérieur ou égal</td><td><code>5 &gt;= 5</code></td><td class="tok">true</td></tr>
+<tr><td><code>&lt;=</code></td><td>Inférieur ou égal</td><td><code>4 &lt;= 6</code></td><td class="tok">true</td></tr>
+<tr><td><code>==</code></td><td>Égal valeur seulement ⚠️</td><td><code>5 == "5"</code></td><td class="twarn">true (dangereux !)</td></tr>
+</table>
+<div class="wbox"><div class="wlbl">⚠️ == vs === — la différence essentielle !</div>
+<code>5 == "5"</code> → <b>true</b> (compare seulement la valeur, oublie le type)<br>
+<code>5 === "5"</code> → <b>false</b> (compare valeur ET type : number ≠ string)<br><br>
+→ <b>Utilise TOUJOURS ===</b> pour éviter les surprises !</div>
+<div class="cb"><span class="cbl">Conditions if / else if / else</span>
+${ln(kw('let')+' '+vr('note')+' '+op('=')+' '+nm('15')+op(';'))}
+${ln('')}
+${ln(kw('if')+' '+op('(')+vr('note')+' '+op('>=')+' '+nm('16')+op(') {')+'   '+cm('// si note >= 16'))}
+${ln('  '+fn('console')+op('.')+pr('log')+op('(')+st('"Très bien !"')+op(');'))}
+${ln(op('} ')+kw('else if')+' '+op('(')+vr('note')+' '+op('>=')+' '+nm('10')+op(') {')+''+cm('// sinon si note >= 10'))}
+${ln('  '+fn('console')+op('.')+pr('log')+op('(')+st('"Passable."')+op(');'))}
+${ln(op('} ')+kw('else')+' '+op('{')+'                  '+cm('// sinon (tous les autres cas)'))}
+${ln('  '+fn('console')+op('.')+pr('log')+op('(')+st('"Insuffisant."')+op(');'))}
+${ln(op('}'))}
+${ln(cm('// → "Passable." (15 >= 10 mais 15 < 16)'))}
+</div>`
+    },
+    { type:'t', title:'À toi de coder !', badge:'Exercice', bc:'bt', eid:'e3', isDOM:false,
+      consigne:`<div class="etxt"><b>Consigne :</b> Exécute le code avec score = 75. Ensuite change score à 40, 60, 95 et observe comment les messages changent !</div>`,
+      def:`let score = 75;
+
+// Test 1 : score supérieur à 50 ?
+if (score > 50) {
+  console.log("Score suffisant !");
+} else {
+  console.log("Score insuffisant.");
+}
+
+// Test 2 : === vs == (observe la différence !)
+let nombre = 10;
+let texte = "10";
+console.log(nombre === texte);  // false ou true ?
+console.log(nombre == texte);   // false ou true ?
+
+// Test 3 : change score et observe
+if (score >= 90) {
+  console.log("Excellent !");
+} else if (score >= 70) {
+  console.log("Bien joué !");
+} else if (score >= 50) {
+  console.log("Passable.");
+} else {
+  console.log("À améliorer...");
+}`
+    },
+    { type:'c', title:'Correction', badge:'Correction', bc:'bc',
+      html:`
+<div class="cb"><span class="cbl">Console avec score = 75</span>
+${ln(st('"Score suffisant !"')+'   '+cm('← 75 > 50 → true'))}
+${ln(kw('false')+'              '+cm('← 10 (number) !== "10" (string) avec ==='))}
+${ln(kw('true')+'               '+cm('← == ignore le type → dangereux !'))}
+${ln(st('"Bien joué !"')+'        '+cm('← 75 >= 70 ✓ et 75 < 90'))}
+</div>
+<div class="etxt"><b>✅ Les règles d'or :</b><br>• Toujours <span class="hl">===</span>, jamais <span class="hl">==</span><br>• Toujours <span class="hl">!==</span>, jamais <span class="hl">!=</span><br>• <span class="hl">if</span> → <span class="hl">else if</span> → <span class="hl">else</span> : du plus précis au plus général</div>`
+    },
+    { type:'q', title:'Mini Quiz', badge:'Quiz', bc:'bq',
+      q:"Que retourne : 5 === \"5\" ?",
+      opts:["true, les deux valent 5","false, le type est différent (number vs string)","Une erreur JavaScript","true mais seulement avec let"],
+      ans:1, expl:"✅ Exact ! === compare la valeur ET le type. 5 est un number et \"5\" est un string → ils sont différents → false. C'est pourquoi === est bien plus sûr que ==."
+    }
+  ]
+},
+
+// ══════════════ LEÇON 4 : FONCTIONS ══════════════
+{
+  id:4, ico:'🔧', icobg:'#d1fae5', icoc:'#10b981',
+  tag:'Leçon 4', title:'Les fonctions', sub:'Créer du code réutilisable',
+  steps:[
+    { type:'e', title:"C'est quoi une fonction ?", badge:'Explication', bc:'be',
+      html:`
+<div class="etxt">Une <b>fonction</b>, c'est un bloc de code qu'on <b>écrit une seule fois</b> et qu'on peut <b>appeler autant de fois qu'on veut</b>, avec des valeurs différentes à chaque fois.</div>
+<div class="mbox"><div class="mlbl">🍳 Métaphore — La recette de cuisine</div>Tu écris une recette <b>une seule fois</b> dans un carnet. Chaque jour, tu peux la "suivre" avec des ingrédients différents. Les ingrédients = les <b>paramètres</b>. Le plat final = la valeur <b>retournée</b>.</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre :</b><br>• Créer une fonction avec <span class="hl">function</span><br>• Comprendre les <span class="hl">paramètres</span> (les ingrédients)<br>• Renvoyer un résultat avec <span class="hl">return</span><br>• Appeler (utiliser) une fonction</div>`
+    },
+    { type:'x', title:'Le code à lire et comprendre', badge:'Exemple', bc:'bx',
+      html:`
+<div class="cb"><span class="cbl">script.js</span>
+${ln(cm('// Créer une fonction'))}
+${ln(kw('function')+' '+fn('direBonjour')+op('(')+vr('prenom')+op(') {')+cm('  ← paramètre'))}
+${ln('  '+kw('return')+' '+st('`Bonjour ${'+vr('prenom')+'} !`')+op(';')+'  '+cm('← valeur renvoyée'))}
+${ln(op('}'))}
+${ln('')}
+${ln(cm('// Appeler la fonction'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+fn('direBonjour')+op('(')+st('"Awa"')+op('));')+'  '+cm('// Bonjour Awa !'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+fn('direBonjour')+op('(')+st('"Omar"')+op('));')+'   '+cm('// Bonjour Omar !'))}
+${ln('')}
+${ln(cm('// Fonction avec plusieurs paramètres'))}
+${ln(kw('function')+' '+fn('additionner')+op('(')+vr('a')+op(', ')+vr('b')+op(') {'))}
+${ln('  '+kw('return')+' '+vr('a')+' '+op('+')+' '+vr('b')+op(';'))}
+${ln(op('}'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+fn('additionner')+op('(')+nm('5')+op(', ')+nm('3')+op('));')+'  '+cm('// 8'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+fn('additionner')+op('(')+nm('10')+op(', ')+nm('20')+op('));')+''+cm('// 30'))}
+${ln('')}
+${ln(cm('// Arrow function : façon raccourcie (même résultat)'))}
+${ln(kw('const')+' '+fn('multiplier')+' '+op('=')+' '+op('(')+vr('a')+op(',')+vr('b')+op(')')+' '+op('=>')+' '+vr('a')+' '+op('*')+' '+vr('b')+op(';'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+fn('multiplier')+op('(')+nm('4')+op(',')+nm('5')+op('));')+'  '+cm('// 20'))}
+</div>
+<div class="etxt"><b>Anatomie d'une fonction :</b><br>• <span class="hl">function</span> = mot-clé pour créer<br>• <span class="hl">direBonjour</span> = le nom qu'on lui donne<br>• <span class="hl">(prenom)</span> = le paramètre (la valeur qu'on lui donne)<br>• <span class="hl">return</span> = le résultat qu'elle renvoie<br>• <span class="hl">direBonjour("Awa")</span> = l'appeler avec "Awa"</div>`
+    },
+    { type:'t', title:'À toi de coder !', badge:'Exercice', bc:'bt', eid:'e4', isDOM:false,
+      consigne:`<div class="etxt"><b>Consigne :</b> Complète la fonction <span class="hl">saluer(prenom, heure)</span>. Si heure < 12 → "Bonjour", entre 12 et 18 → "Bon après-midi", sinon → "Bonsoir".</div>`,
+      def:`function saluer(prenom, heure) {
+  if (heure < 12) {
+    return \`Bonjour \${prenom} !\`;
+  } else if (heure < 18) {
+    return \`... \${prenom} !\`;   // remplace ...
+  } else {
+    return \`... \${prenom} !\`;   // remplace ...
+  }
+}
+
+// Teste ta fonction
+console.log(saluer("Fatou", 9));   // Bonjour Fatou !
+console.log(saluer("Omar", 14));   // Bon après-midi Omar !
+console.log(saluer("Awa", 20));    // Bonsoir Awa !`
+    },
+    { type:'c', title:'Correction', badge:'Correction', bc:'bc',
+      html:`
+<div class="cb"><span class="cbl">Solution</span>
+${ln(kw('function')+' '+fn('saluer')+op('(')+vr('prenom')+op(', ')+vr('heure')+op(') {'))}
+${ln('  '+kw('if')+' '+op('(')+vr('heure')+' '+op('<')+' '+nm('12')+op(') {')+cm('             // matin'))}
+${ln('    '+kw('return')+' '+st('`Bonjour ${'+vr('prenom')+'} !`')+op(';'))}
+${ln('  '+op('} ')+kw('else if')+' '+op('(')+vr('heure')+' '+op('<')+' '+nm('18')+op(') {')+cm('     // après-midi'))}
+${ln('    '+kw('return')+' '+st('`Bon après-midi ${'+vr('prenom')+'} !`')+op(';'))}
+${ln('  '+op('} ')+kw('else')+' '+op('{')+cm('                         // soir'))}
+${ln('    '+kw('return')+' '+st('`Bonsoir ${'+vr('prenom')+'} !`')+op(';'))}
+${ln('  '+op('}'))}
+${ln(op('}'))}
+</div>
+<div class="etxt"><b>✅ À retenir :</b><br>• Les paramètres reçoivent les valeurs à l'appel<br>• <span class="hl">return</span> renvoie le résultat et arrête la fonction<br>• Même fonction, valeurs différentes → résultats différents !</div>`
+    },
+    { type:'q', title:'Mini Quiz', badge:'Quiz', bc:'bq',
+      q:"Que se passe-t-il si une fonction n'a pas de return ?",
+      opts:["Elle retourne 0","Elle retourne undefined (rien)","Elle plante avec une erreur","Elle retourne false"],
+      ans:1, expl:"✅ Exact ! Sans return, la fonction retourne undefined. Ce n'est pas une erreur, mais le résultat est souvent inutile. return est nécessaire quand tu veux récupérer une valeur."
+    }
+  ]
+},
+
+// ══════════════ LEÇON 5 : BOUCLES ══════════════
+{
+  id:5, ico:'🔁', icobg:'#ffedd5', icoc:'#f97316',
+  tag:'Leçon 5', title:'Les boucles', sub:'Répéter du code automatiquement',
+  steps:[
+    { type:'e', title:"Pourquoi les boucles ?", badge:'Explication', bc:'be',
+      html:`
+<div class="etxt">Imagine que tu dois afficher les chiffres de 1 à 100. Sans boucle, tu écrirais <b>100 lignes</b> de console.log(). Avec une boucle, tu écris <b>3 lignes</b> et l'ordinateur répète tout seul !</div>
+<div class="mbox"><div class="mlbl">🤖 Métaphore — Le robot</div>C'est comme donner un ordre à un robot : <b>"Commence au numéro 1. À chaque tour, affiche le numéro et ajoute 1. Arrête-toi quand tu arrives à 10."</b> Le robot exécute la tâche tout seul !</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre :</b><br>• La boucle <span class="hl">for</span> classique<br>• Comprendre <span class="hl">i++</span> et les incréments<br>• La boucle <span class="hl">while</span><br>• Éviter la boucle infinie ⚠️</div>`
+    },
+    { type:'x', title:'Les boucles expliquées', badge:'Exemple', bc:'bx',
+      html:`
+<div class="etxt"><b>La boucle for — quand on sait combien de fois répéter :</b></div>
+<div class="cb"><span class="cbl">La boucle for</span>
+${ln(cm('// for ( DÉPART ; CONDITION ; INCRÉMENT )'))}
+${ln(cm('//         ↑          ↑           ↑'))}
+${ln(cm('//   commence   continue si   ajoute 1'))}
+${ln('')}
+${ln(kw('for')+' '+op('(')+kw('let')+' '+vr('i')+' '+op('=')+' '+nm('1')+op('; ')+vr('i')+' '+op('<=')+' '+nm('5')+op('; ')+vr('i')+op('++) {'))}
+${ln('  '+fn('console')+op('.')+pr('log')+op('(')+st('`Tour numéro ${'+vr('i')+'}`')+op(');'))}
+${ln(op('}'))}
+${ln(cm('// → Tour numéro 1'))}
+${ln(cm('// → Tour numéro 2'))}
+${ln(cm('// → Tour numéro 3'))}
+${ln(cm('// → Tour numéro 4'))}
+${ln(cm('// → Tour numéro 5'))}
+</div>
+<div class="etxt"><b>Que signifie i++ ?</b></div>
+<table class="tc"><tr><th>Raccourci</th><th>Signification</th><th>Exemple</th></tr>
+<tr><td><code>i++</code></td><td>i = i + 1 (ajouter 1)</td><td>0, 1, 2, 3...</td></tr>
+<tr><td><code>i--</code></td><td>i = i - 1 (enlever 1)</td><td>10, 9, 8, 7...</td></tr>
+<tr><td><code>i += 2</code></td><td>i = i + 2 (ajouter 2)</td><td>0, 2, 4, 6...</td></tr>
+<tr><td><code>i *= 2</code></td><td>i = i * 2 (multiplier par 2)</td><td>1, 2, 4, 8...</td></tr>
+</table>
+<div class="cb"><span class="cbl">La boucle while</span>
+${ln(cm('// while = "tant que" — continue tant que la condition est vraie'))}
+${ln(kw('let')+' '+vr('compteur')+' '+op('=')+' '+nm('0')+op(';'))}
+${ln(kw('while')+' '+op('(')+vr('compteur')+' '+op('<')+' '+nm('3')+op(') {'))}
+${ln('  '+fn('console')+op('.')+pr('log')+op('(')+st('"Compteur : "')+' '+op('+')+' '+vr('compteur')+op(');'))}
+${ln('  '+vr('compteur')+op('++;')+'  '+cm('← OBLIGATOIRE sinon boucle infinie !'))}
+${ln(op('}'))}
+</div>
+<div class="wbox"><div class="wlbl">⚠️ Attention à la boucle infinie !</div>Si tu oublies d'incrémenter (<span class="hl">i++</span>), la condition reste toujours vraie et la boucle ne s'arrête jamais — elle plante ton programme !</div>`
+    },
+    { type:'t', title:'À toi de coder !', badge:'Exercice', bc:'bt', eid:'e5', isDOM:false,
+      consigne:`<div class="etxt"><b>Consigne :</b> Exécute le code. Ensuite modifie l'exercice 3 pour afficher la table de <b>7</b> au lieu de 3.</div>`,
+      def:`// Exercice 1 : affiche les nombres de 1 à 10
+for (let i = 1; i <= 10; i++) {
+  console.log(i);
+}
+
+// Exercice 2 : nombres pairs de 2 à 10
+for (let i = 2; i <= 10; i += 2) {
+  console.log("Pair : " + i);
+}
+
+// Exercice 3 : table de multiplication de 3
+// → Modifie le 3 pour afficher la table de 7 !
+for (let i = 1; i <= 10; i++) {
+  console.log(\`3 × \${i} = \${3 * i}\`);
+}`
+    },
+    { type:'c', title:'Correction', badge:'Correction', bc:'bc',
+      html:`
+<div class="cb"><span class="cbl">Table de 7 — Solution</span>
+${ln(kw('for')+' '+op('(')+kw('let')+' '+vr('i')+' '+op('=')+' '+nm('1')+op('; ')+vr('i')+' '+op('<=')+' '+nm('10')+op('; ')+vr('i')+op('++) {'))}
+${ln('  '+fn('console')+op('.')+pr('log')+op('(')+st('`7 × ${'+vr('i')+'} = ${'+nm('7')+' * '+vr('i')+'}`')+op(');'))}
+${ln(op('}'))}
+</div>
+<div class="cb"><span class="cbl">Résultat</span>
+${ln(st('"7 × 1 = 7"'))}
+${ln(st('"7 × 2 = 14"'))}
+${ln(st('"7 × 3 = 21"'))}
+${ln(cm('... jusqu\'à ...'))}
+${ln(st('"7 × 10 = 70"'))}
+</div>
+<div class="etxt"><b>✅ Les 3 parties d'un for :</b><br>• <span class="hl">let i = 1</span> → point de départ<br>• <span class="hl">i <= 10</span> → continuer tant que c'est vrai<br>• <span class="hl">i++</span> → ce qui change à chaque tour</div>`
+    },
+    { type:'q', title:'Mini Quiz', badge:'Quiz', bc:'bq',
+      q:"Que signifie i += 2 dans une boucle for ?",
+      opts:["Multiplier i par 2 à chaque tour","Ajouter 2 à i à chaque tour","Mettre i à 2","Diviser i par 2"],
+      ans:1, expl:"✅ Exact ! i += 2 est un raccourci pour i = i + 2. Ça fait avancer la boucle de 2 en 2, utile pour les nombres pairs par exemple."
+    }
+  ]
+},
+
+// ══════════════ LEÇON 6 : TABLEAUX ══════════════
+{
+  id:6, ico:'📋', icobg:'#fef3c7', icoc:'#f59e0b',
+  tag:'Leçon 6', title:'Les tableaux', sub:'Stocker plusieurs valeurs dans une seule variable',
+  steps:[
+    { type:'e', title:"C'est quoi un tableau ?", badge:'Explication', bc:'be',
+      html:`
+<div class="etxt">Un <b>tableau</b> (array) permet de stocker <b>plusieurs valeurs dans une seule variable</b>. Au lieu de créer etudiant1, etudiant2, etudiant3..., tu crées un seul tableau <span class="hl">etudiants</span> qui les contient tous !</div>
+<div class="mbox"><div class="mlbl">🗂️ Métaphore — Le classeur numéroté</div>Un tableau = un classeur avec des intercalaires numérotés. Chaque intercalaire a un numéro qu'on appelle <b>index</b>. Et attention : le premier intercalaire est numéro <b>0</b>, pas 1 !</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre :</b><br>• Créer un tableau avec <span class="hl">[ ]</span><br>• Accéder à un élément par son <span class="hl">index</span><br>• <span class="hl">.length</span>, <span class="hl">.push()</span>, <span class="hl">.splice()</span><br>• Parcourir avec <span class="hl">for...of</span></div>`
+    },
+    { type:'x', title:'Le code à lire et comprendre', badge:'Exemple', bc:'bx',
+      html:`
+<div class="cb"><span class="cbl">script.js</span>
+${ln(cm('// Créer un tableau (entre crochets [])'))}
+${ln(kw('let')+' '+vr('fruits')+' '+op('=')+' '+op('[')+st('"mangue"')+op(', ')+st('"orange"')+op(', ')+st('"banane"')+op('];'))}
+${ln('')}
+${ln(cm('// Accéder par index — LE PREMIER EST TOUJOURS 0 !'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+vr('fruits')+op('[')+nm('0')+op(']);')+'  '+cm('// → mangue (index 0)'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+vr('fruits')+op('[')+nm('1')+op(']);')+'  '+cm('// → orange (index 1)'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+vr('fruits')+op('[')+nm('2')+op(']);')+'  '+cm('// → banane (index 2)'))}
+${ln('')}
+${ln(cm('// Nombre d\'éléments dans le tableau'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+vr('fruits')+op('.')+pr('length')+op(');')+'  '+cm('// → 3'))}
+${ln('')}
+${ln(cm('// Ajouter un élément à la fin'))}
+${ln(vr('fruits')+op('.')+fn('push')+op('(')+st('"ananas"')+op(');'))}
+${ln(fn('console')+op('.')+pr('log')+op('(')+vr('fruits')+op(');')+'  '+cm('// → ["mangue","orange","banane","ananas"]'))}
+${ln('')}
+${ln(cm('// Modifier un élément'))}
+${ln(vr('fruits')+op('[')+nm('0')+op('] = ')+st('"papaye"')+op(';')+'  '+cm('// remplace mangue par papaye'))}
+${ln('')}
+${ln(cm('// Parcourir avec for...of (façon moderne ✅)'))}
+${ln(kw('for')+' '+op('(')+kw('let')+' '+vr('fruit')+' '+kw('of')+' '+vr('fruits')+op(') {'))}
+${ln('  '+fn('console')+op('.')+pr('log')+op('(')+vr('fruit')+op(');'))}
+${ln(op('}'))}
+${ln('')}
+${ln(cm('// Parcourir avec for classique (avec index)'))}
+${ln(kw('for')+' '+op('(')+kw('let')+' '+vr('i')+' '+op('=')+' '+nm('0')+op('; ')+vr('i')+' '+op('<')+' '+vr('fruits')+op('.')+pr('length')+op('; ')+vr('i')+op('++) {'))}
+${ln('  '+fn('console')+op('.')+pr('log')+op('(')+vr('i')+op(', ')+vr('fruits')+op('[')+vr('i')+op(']);')+'  '+cm('// index + valeur'))}
+${ln(op('}'))}
+</div>
+<div class="wbox"><div class="wlbl">⚠️ L'index commence à 0 !</div>Le premier élément est à l'index <b>0</b>, pas 1. Un tableau de 4 éléments a les index 0, 1, 2, 3. Le dernier index = <b>length - 1</b>.</div>`
+    },
+    { type:'t', title:'À toi de coder !', badge:'Exercice', bc:'bt', eid:'e6', isDOM:false,
+      consigne:`<div class="etxt"><b>Consigne :</b> Remplace les <span class="hl">...</span> et exécute. Observe comment <span class="hl">.length - 1</span> donne toujours le dernier élément !</div>`,
+      def:`let etudiants = ["Awa", "Omar", "Lamine", "Fatou"];
+
+// Exercice 1 : affiche le premier étudiant
+console.log(etudiants[0]);
+
+// Exercice 2 : affiche le dernier (utilise .length !)
+console.log(etudiants[etudiants.length - 1]);
+
+// Exercice 3 : ajoute ton nom à la fin
+etudiants.push("...");   // remplace ... par ton nom
+
+// Exercice 4 : affiche tous les étudiants
+for (let etudiant of etudiants) {
+  console.log(\`→ \${etudiant}\`);
+}
+
+// Exercice 5 : affiche le total
+console.log(\`Total : \${etudiants.length} étudiants\`);`
+    },
+    { type:'c', title:'Correction', badge:'Correction', bc:'bc',
+      html:`
+<div class="cb"><span class="cbl">Console attendue (avec "Moussa" ajouté)</span>
+${ln(st('"Awa"')+'               '+cm('← index 0'))}
+${ln(st('"Fatou"')+'             '+cm('← index length-1 = 3'))}
+${ln(st('"→ Awa"'))}
+${ln(st('"→ Omar"'))}
+${ln(st('"→ Lamine"'))}
+${ln(st('"→ Fatou"'))}
+${ln(st('"→ Moussa"')+'         '+cm('← push a ajouté Moussa'))}
+${ln(st('"Total : 5 étudiants"'))}
+</div>
+<div class="etxt"><b>✅ Les méthodes essentielles :</b><br>• <span class="hl">tableau[i]</span> → accès par index<br>• <span class="hl">tableau.length</span> → nombre d'éléments<br>• <span class="hl">tableau.push(x)</span> → ajouter à la fin<br>• <span class="hl">for...of</span> → parcourir simplement</div>`
+    },
+    { type:'q', title:'Mini Quiz', badge:'Quiz', bc:'bq',
+      q:"Quel index a le PREMIER élément d'un tableau ?",
+      opts:["1","0","-1","Ça dépend du tableau"],
+      ans:1, expl:"✅ Exact ! En JavaScript, les tableaux commencent à l'index 0. Donc 1er élément = index 0, 2ème = index 1, dernier = index length-1."
+    }
+  ]
+},
+
+// ══════════════ LEÇON 7 : DOM ══════════════
+{
+  id:7, ico:'🌐', icobg:'#dbeafe', icoc:'#3b82f6',
+  tag:'Leçon 7', title:'Le DOM', sub:'Modifier ta page HTML avec JavaScript',
+  steps:[
+    { type:'e', title:"C'est quoi le DOM ?", badge:'Explication', bc:'be',
+      html:`
+<div class="etxt">Le <b>DOM</b> (Document Object Model) c'est la façon dont JavaScript <b>voit ta page HTML</b>. Grâce au DOM, JS peut <b>lire, modifier, ajouter ou supprimer</b> n'importe quel élément de ta page — sans la recharger !</div>
+<div class="mbox"><div class="mlbl">🌳 Métaphore — L'arbre généalogique</div>Ta page HTML est un arbre : <b>&lt;html&gt;</b> est l'ancêtre, <b>&lt;body&gt;</b> est le parent, chaque <b>&lt;h1&gt;</b>, <b>&lt;p&gt;</b>, <b>&lt;button&gt;</b> est un enfant. JavaScript peut accéder à n'importe quel élément et le <b>modifier en direct</b> !</div>
+<div class="gbox"><b>🎯 Ce que tu vas apprendre :</b><br>• Sélectionner un élément avec <span class="hl">getElementById</span><br>• Modifier le texte avec <span class="hl">textContent</span><br>• Changer le style avec <span class="hl">.style</span><br>• Réagir aux clics avec <span class="hl">addEventListener</span></div>`
+    },
+    { type:'x', title:'Les 3 étapes clés du DOM', badge:'Exemple', bc:'bx',
+      html:`
+<div class="etxt">Pour utiliser le DOM, il faut un <b>fichier HTML</b> avec des éléments qui ont des <span class="hl">id</span>, et le <b>JavaScript</b> qui les manipule :</div>
+<div class="cb"><span class="cbl">index.html — Structure</span>
+${ln(op('&lt;')+kw('h1')+' '+pr('id')+op('="')+st('titre')+op('"&gt;')+'Bonjour !'+op('&lt;/')+kw('h1')+op('&gt;'))}
+${ln(op('&lt;')+kw('button')+' '+pr('id')+op('="')+st('monBouton')+op('"&gt;')+'Clique-moi !'+op('&lt;/')+kw('button')+op('&gt;'))}
+${ln(op('&lt;')+kw('p')+' '+pr('id')+op('="')+st('compteur')+op('"&gt;')+'0 clic(s)'+op('&lt;/')+kw('p')+op('&gt;'))}
+</div>
+<div class="cb"><span class="cbl">script.js — Manipulation</span>
+${ln(cm('// ÉTAPE 1 : Sélectionner les éléments HTML'))}
+${ln(kw('const')+' '+vr('titre')+' '+op('=')+' '+fn('document')+op('.')+fn('getElementById')+op('(')+st('"titre"')+op(');'))}
+${ln(kw('const')+' '+vr('bouton')+' '+op('=')+' '+fn('document')+op('.')+fn('getElementById')+op('(')+st('"monBouton"')+op(');'))}
+${ln(kw('let')+' '+vr('clics')+' '+op('=')+' '+nm('0')+op(';'))}
+${ln('')}
+${ln(cm('// ÉTAPE 2 : Modifier le contenu'))}
+${ln(vr('titre')+op('.')+pr('textContent')+' '+op('=')+' '+st('"Bienvenue !"')+op(';')+'   '+cm('// change le texte'))}
+${ln(vr('titre')+op('.')+pr('style')+op('.')+pr('color')+' '+op('=')+' '+st('"purple"')+op(';')+'     '+cm('// change la couleur'))}
+${ln(vr('titre')+op('.')+pr('style')+op('.')+pr('fontSize')+' '+op('=')+' '+st('"32px"')+op(';')+'    '+cm('// change la taille'))}
+${ln('')}
+${ln(cm('// ÉTAPE 3 : Réagir aux événements'))}
+${ln(vr('bouton')+op('.')+fn('addEventListener')+op('(')+st('"click"')+op(', ')+kw('function')+op('() {'))}
+${ln('  '+vr('clics')+op('++;'))}
+${ln('  '+vr('titre')+op('.')+pr('textContent')+' '+op('=')+' '+st('`Tu as cliqué \${clics} fois !`')+op(';'))}
+${ln(op('});'))}
+</div>`
+    },
+    { type:'t', title:'Exercice avec aperçu en direct !', badge:'Exercice', bc:'bt', eid:'e7', isDOM:true,
+      consigne:`<div class="etxt"><b>Consigne :</b> Clique sur les boutons dans l'aperçu ! Ensuite modifie le code : change les couleurs, les textes, les styles. L'aperçu se met à jour quand tu cliques sur Exécuter.</div>`,
+      def:`<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 28px; background: #f0f4ff; }
+    h1 { color: #7c6af7; font-size: 26px; margin-bottom: 18px; transition: all 0.3s; }
+    .btn { padding: 11px 22px; font-size: 14px; cursor: pointer; border: none;
+           border-radius: 10px; margin: 5px; font-weight: 700; }
+    #btnCouleur { background: #7c6af7; color: white; }
+    #btnGrand   { background: #10b981; color: white; }
+    #btnReset   { background: #e5e7eb; color: #374151; }
+    #score { font-size: 15px; color: #6b7280; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <h1 id="message">Clique sur un bouton !</h1>
+  <button class="btn" id="btnCouleur">Changer couleur</button>
+  <button class="btn" id="btnGrand">Agrandir</button>
+  <button class="btn" id="btnReset">Reset</button>
+  <p id="score">0 clic(s)</p>
+
+  <script>
+    let clics = 0;
+    let taille = 26;
+    const couleurs = ["#7c6af7","#10b981","#f59e0b","#ef4444","#3b82f6"];
+    let ci = 0;
+
+    document.getElementById("btnCouleur").addEventListener("click", function() {
+      clics++;
+      ci = (ci + 1) % couleurs.length;
+      const msg = document.getElementById("message");
+      msg.style.color = couleurs[ci];
+      msg.textContent = "Super ! Clic " + clics;
+      document.getElementById("score").textContent = clics + " clic(s)";
+    });
+
+    document.getElementById("btnGrand").addEventListener("click", function() {
+      taille = Math.min(taille + 4, 48);
+      document.getElementById("message").style.fontSize = taille + "px";
+    });
+
+    document.getElementById("btnReset").addEventListener("click", function() {
+      clics = 0; taille = 26; ci = 0;
+      const msg = document.getElementById("message");
+      msg.textContent = "Clique sur un bouton !";
+      msg.style.color = "#7c6af7";
+      msg.style.fontSize = "26px";
+      document.getElementById("score").textContent = "0 clic(s)";
+    });
+  <\/script>
+</body>
+</html>`
+    },
+    { type:'c', title:'Correction & récap final', badge:'Correction', bc:'bc',
+      html:`
+<div class="cb"><span class="cbl">Les 3 étapes toujours à suivre</span>
+${ln(cm('// 1. SÉLECTIONNER'))}
+${ln(kw('const')+' '+vr('el')+' '+op('=')+' '+fn('document')+op('.')+fn('getElementById')+op('(')+st('"monId"')+op(');'))}
+${ln('')}
+${ln(cm('// 2. MODIFIER'))}
+${ln(vr('el')+op('.')+pr('textContent')+' '+op('=')+' '+st('"nouveau texte"')+op(';'))}
+${ln(vr('el')+op('.')+pr('style')+op('.')+pr('color')+' '+op('=')+' '+st('"red"')+op(';'))}
+${ln(vr('el')+op('.')+pr('style')+op('.')+pr('fontSize')+' '+op('=')+' '+st('"24px"')+op(';'))}
+${ln('')}
+${ln(cm('// 3. RÉAGIR AUX ÉVÉNEMENTS'))}
+${ln(vr('el')+op('.')+fn('addEventListener')+op('(')+st('"click"')+op(', ')+kw('function')+op('() {'))}
+${ln('  '+cm('// code exécuté quand on clique'))}
+${ln(op('});'))}
+</div>
+<div class="etxt"><b>🎉 Récap de tout ce qu'on a appris :</b><br>• <span class="hl">let / const</span> → stocker des valeurs<br>• Guillemets → pour le texte, jamais pour les nombres<br>• <span class="hl">\`\${variable}\`</span> → assembler du texte<br>• <span class="hl">===</span> → comparer correctement<br>• <span class="hl">function</span> → réutiliser du code<br>• <span class="hl">for</span> → répéter automatiquement<br>• <span class="hl">[ ]</span> → stocker plusieurs valeurs<br>• <span class="hl">getElementById + addEventListener</span> → animer la page</div>`
+    },
+    { type:'q', title:'Quiz Final', badge:'Quiz', bc:'bq',
+      q:"Quelles sont les 3 étapes pour utiliser le DOM ?",
+      opts:["Créer, Supprimer, Recharger","Sélectionner, Modifier, Réagir aux événements","Importer, Exporter, Afficher","Déclarer, Initialiser, Retourner"],
+      ans:1, expl:"✅ Parfait ! 1) Sélectionner l'élément HTML avec getElementById, 2) Modifier son contenu ou style, 3) Réagir aux actions de l'utilisateur avec addEventListener. Ces 3 étapes couvrent 90% de ce qu'on fait avec le DOM !"
+    }
+  ]
+}
+
+]; // fin LESSONS
+
+// ── CONSTRUCTION DE L'INTERFACE ───────────────────
+let curL = 0;
+
+function buildNav(){
+  const c = document.getElementById('ntabs');
+  LESSONS.forEach((l,i)=>{
+    const b = document.createElement('button');
+    b.className = 'ntab'+(i===0?' on':'');
+    b.innerHTML = `<span class="nbadge">${l.id}</span>${l.title}`;
+    b.onclick = ()=>{
+      curL = i;
+      document.querySelectorAll('.ntab').forEach((x,j)=>x.classList.toggle('on',j===i));
+      document.querySelectorAll('.lecon').forEach((x,j)=>x.classList.toggle('on',j===i));
+      document.getElementById('prog').style.width = ((i+1)/LESSONS.length*100)+'%';
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+    c.appendChild(b);
+  });
+}
+
+function buildAll(){
+  const main = document.getElementById('main');
+  LESSONS.forEach((l,li)=>{
+    const lecon = document.createElement('div');
+    lecon.className = 'lecon'+(li===0?' on':'');
+    lecon.innerHTML = `<div class="lcard">
+<div class="lhdr">
+  <div class="lico" style="background:${l.icobg};color:${l.icoc}">${l.ico}</div>
+  <div>
+    <div class="ltag">${l.tag}</div>
+    <div class="ltitle">${l.title}</div>
+    <div class="lsub">${l.sub}</div>
+  </div>
+</div>
+<div id="ss${li}"></div>
+</div>`;
+    main.appendChild(lecon);
+
+    l.steps.forEach((s,si)=>{
+      const key = `${li}_${si}`;
+      const icons = {e:'💡',x:'👀',t:'✏️',c:'✅',q:'🧩'};
+      const div = document.createElement('div');
+      div.className = 'step';
+      div.innerHTML = `
+<div class="shdr" onclick="tog('${key}')">
+  <div class="snum">${si+1}</div>
+  <div class="stitle">${icons[s.type]} ${s.title}</div>
+  <span class="sbadge ${s.bc}">${s.badge}</span>
+  <span class="sarr" id="ar${key}">▶</span>
+</div>
+<div class="sbody" id="sb${key}"></div>`;
+      document.getElementById('ss'+li).appendChild(div);
+    });
+    // Ouvrir la première étape auto
+    setTimeout(()=>tog(`${li}_0`), 80);
+  });
+}
+
+function tog(key){
+  const body = document.getElementById('sb'+key);
+  const arr  = document.getElementById('ar'+key);
+  const isOpen = body.classList.contains('o');
+  if(isOpen){ body.classList.remove('o'); arr.classList.remove('o'); return; }
+  body.classList.add('o'); arr.classList.add('o');
+  if(body.dataset.built) return;
+  body.dataset.built = '1';
+
+  const [li,si] = key.split('_').map(Number);
+  const s = LESSONS[li].steps[si];
+
+  if(s.type==='e'||s.type==='x'||s.type==='c'){
+    body.innerHTML = s.html;
+  }
+  else if(s.type==='t'){
+    if(s.isDOM){
+      body.innerHTML = s.consigne +
+        `<textarea class="ced" id="${s.eid}" rows="16" onkeydown="htab(event)"></textarea>
+<div class="rrow">
+  <button class="btnrun" onclick="runDOM('${s.eid}','fr${s.eid}')">Exécuter</button>
+  <button class="btnrst" onclick="rst('${s.eid}',${li},${si})">↺ Reset</button>
+</div>
+<iframe class="pframe" id="fr${s.eid}" sandbox="allow-scripts"></iframe>`;
+      setTimeout(()=>{
+        const el = document.getElementById(s.eid);
+        if(el){ el.value = s.def; runDOM(s.eid,'fr'+s.eid); }
+      },150);
+    } else {
+      body.innerHTML = s.consigne +
+        `<textarea class="ced" id="${s.eid}" rows="12" onkeydown="htab(event)">${s.def}</textarea>
+<div class="rrow">
+  <button class="btnrun" onclick="runJS('${s.eid}','ob${s.eid}')">Exécuter</button>
+  <button class="btnrst" onclick="rst('${s.eid}',${li},${si})">↺ Reset</button>
+</div>
+<div class="outbox" id="ob${s.eid}">
+  <div class="outlbl">Résultat — console</div>
+  <div id="ob${s.eid}l"></div>
+</div>`;
+    }
+  }
+  else if(s.type==='q'){
+    body.innerHTML = `
+<div class="qq">${s.q}</div>
+<div class="qopts">
+${s.opts.map((o,i)=>`<button class="qopt" id="qo${key}${i}" onclick="doQ('${key}',${i},${s.ans},\`${s.expl.replace(/`/g,"'").replace(/\n/g,' ')}\`)">${o}</button>`).join('')}
+</div>
+<div class="qfb" id="qf${key}"></div>`;
+  }
+}
+
+function runJS(eid, obid){
+  const code = document.getElementById(eid).value;
+  const logs = [];
+  try{
+    new Function('__l', code.replace(/console\.log\(/g,'__l('))(
+      (...a)=>logs.push({t:'ok',v:a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')})
+    );
+  } catch(e){ logs.push({t:'er',v:'Erreur : '+e.message}); }
+  document.getElementById(obid+'l').innerHTML = logs.map(l=>
+    `<div class="ol ${l.t}">${l.t==='ok'?'› ':'✗ '}${l.v}</div>`
+  ).join('');
+  document.getElementById(obid).classList.add('s');
+}
+
+function runDOM(eid, frid){
+  const el = document.getElementById(eid);
+  const fr = document.getElementById(frid);
+  if(el && fr) fr.srcdoc = el.value;
+}
+
+function rst(eid, li, si){
+  const s = LESSONS[li].steps[si];
+  const el = document.getElementById(eid);
+  if(el) el.value = s.def;
+  const ob = document.getElementById('ob'+eid);
+  if(ob){ ob.classList.remove('s'); const ol=document.getElementById('ob'+eid+'l'); if(ol)ol.innerHTML=''; }
+  if(s.isDOM) setTimeout(()=>runDOM(eid,'fr'+eid),100);
+}
+
+function doQ(key, ch, ans, expl){
+  const fb = document.getElementById('qf'+key);
+  if(fb.classList.contains('ok')||fb.classList.contains('ko')) return;
+  document.querySelectorAll(`[id^="qo${key}"]`).forEach((b,i)=>{
+    b.disabled = true;
+    if(i===ans) b.classList.add('good');
+    if(i===ch && ch!==ans) b.classList.add('bad');
+  });
+  fb.innerHTML = ch===ans ? '✅ '+expl : '❌ Pas tout à fait. '+expl;
+  fb.className = 'qfb '+(ch===ans?'ok':'ko');
+}
+
+function htab(e){
+  if(e.key!=='Tab') return;
+  e.preventDefault();
+  const el=e.target, s=el.selectionStart;
+  el.value = el.value.substring(0,s)+'  '+el.value.substring(el.selectionEnd);
+  el.selectionStart = el.selectionEnd = s+2;
+}
+
+// Lancement
+buildNav();
+buildAll();
+</script>
+</body>
+</html>
